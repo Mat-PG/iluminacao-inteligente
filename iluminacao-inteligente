@@ -1,0 +1,57 @@
+int inclinacao = 5;
+int led1 = 6;
+int led2 = 7;
+int dentro = A0;
+int fora = A1;
+int luzForaValor = 0; //Valor inicial do sensor
+int luzDentroValor = 0; //Valor inicial do sensor
+
+void setup()
+{
+  pinMode(inclinacao, INPUT);
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  Serial.begin(9600);
+}
+ 
+void loop()
+{
+  //Realiza leitura digital
+  int leitura;
+  leitura = digitalRead(inclinacao);
+  luzForaValor = analogRead(fora);
+  luzDentroValor = analogRead(dentro);
+  
+  Serial.println("***********************************************");
+  Serial.print("---------------------------Inclinacao: ");
+  Serial.println(leitura);
+  //Se for HIGH (1) está no nível, senão está inclinado
+  if(leitura == HIGH)
+  {
+    Serial.println("Estavel!!");
+    digitalWrite(led1, LOW);
+  } else{
+    Serial.println("Inclinado!!");
+    digitalWrite(led1, HIGH);
+  }
+  
+  Serial.println("---------------------------Iluminacao");
+  Serial.print("Fora: ");
+  Serial.println(luzForaValor);
+  Serial.print("Dentro: ");
+  Serial.println(luzDentroValor);
+  
+  //Iluminação baixa do lado de fora indica que está noite
+  if(luzForaValor <= 600){
+    if(luzDentroValor >= 200){
+      Serial.println("Lampada OK!!");
+      digitalWrite(led2, LOW);
+    } else {
+      Serial.println("Lampada defeituosa!!");
+      digitalWrite(led2, HIGH);
+    }
+  } else {
+    digitalWrite(led2, LOW);
+  }
+  delay(1000);
+}
